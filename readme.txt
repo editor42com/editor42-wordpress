@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.0
 Requires CP: 2.0
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -109,3 +109,20 @@ Yes, ClassicPress 2.x is supported and tested. There is no block editor there, s
 2. The classic editing screen with the Full-featured toolbar, a captioned image and a live gallery preview.
 3. The toolbar configurator on Settings > Editor42: arrange the buttons on a toolbar that looks exactly like the editor's.
 4. The Default editor switch, the classic areas checkbox and the Menubar checkbox on Settings > Editor42.
+
+== Changelog ==
+
+= 1.0.0 =
+* First release: the Editor42 block for the block editor, the Default editor switch (keep the block editor or bring the classic editing screen back), the bundled Editor42 engine on the classic screen, media library and caption support (the older [caption] spellings included), the WordPress link dialog, the Text/HTML tab, two toolbar presets with a drag and drop configurator, live shortcode and embed previews, Editor42 in classic editor areas (product descriptions, text widgets with their tabs and Add Media, plugin fields, with their lean toolbar and no Add Media requests respected), right-to-left support, ClassicPress 2.x support.
+* The Editor42 block: its own inserter section, conversion from other text blocks and back, a toolbar that stays in view on long texts, fullscreen editing over the whole window, its text in automatic excerpts, in-place editing in the Site Editor, the pattern editor and the device previews, and the block editor's shortcuts from inside its text.
+* Pictures pasted or dropped into the editor are uploaded to the media library, and the image and media dialogs browse the library.
+* Insert/edit media on the Full-featured toolbar: players for video and audio files; a link to a site WordPress can embed is stored as the link, so every role keeps it and the site embeds it.
+* Classic content comes through as the classic editor left it: icon fonts, bold as written, spacer lines, inline pictures, and the iframes and objects WordPress lets a user add. Scripts and style blocks are never kept.
+* One Read More tag per post: inserting it again moves it.
+* The text wears the theme's styles while you edit, in the block like the core blocks around it and on the classic screen like the site (a theme with a theme.json).
+* Settings: the menubar as a switch of its own, and a toolbar configurator that previews where a dragged button lands and lets you reorder the lines.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+First release.
