@@ -1,0 +1,18 @@
+/* The Editor42 block, loaded wherever it is edited: in the page, or in the
+   block editor's canvas iframe, which gets the block styles of its own. */
+
+/* The block keeps its toolbar in view while a long text scrolls under it
+   (block.js moves it); the shadow shows it is floating. */
+.editor42-block-stuck .editor42-t-editor-header {
+	box-shadow: 0 2px 2px -2px rgba(34, 47, 62, .2), 0 8px 8px -4px rgba(34, 47, 62, .15);
+}
+
+/* In a canvas iframe the theme's editor styles reach the editor's own toolbar,
+   menus and dialogs: the canvas body carries the class they are scoped to. The
+   engine skin resets most of what a theme sets on text; this is the rest. */
+.editor42-t,
+.editor42-t *:not(svg):not(rect) {
+	letter-spacing: normal;
+	word-spacing: normal;
+	text-indent: 0;
+}

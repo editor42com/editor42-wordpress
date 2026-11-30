@@ -1,0 +1,108 @@
+/*
+ * Inside the editing frame. The theme's own editor styles load first (the
+ * classic editor did the same); this sheet covers what a theme may not: the
+ * WordPress alignment and caption classes, and the preview blocks.
+ */
+
+html {
+	cursor: text;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+.alignleft {
+	float: left;
+	margin: 0.5em 1.5em 1em 0;
+}
+
+.alignright {
+	float: right;
+	margin: 0.5em 0 1em 1.5em;
+}
+
+.aligncenter {
+	display: block;
+	clear: both;
+	margin: 0.5em auto 1em;
+}
+
+.alignnone {
+	margin: 0.5em 0 1em;
+}
+
+figure.wp-caption {
+	max-width: 100%;
+	margin: 0.5em 0 1em;
+	padding: 4px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	text-align: center;
+}
+
+figure.wp-caption img {
+	display: block;
+	margin: 0 auto;
+}
+
+figure.wp-caption figcaption,
+.wp-caption-text {
+	padding: 6px 4px 2px;
+	font-size: 0.9em;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.editor42-wpview {
+	display: block;
+	border: 1px dashed #c3c4c7;
+	border-radius: 3px;
+	padding: 10px;
+	margin: 0 0 8px;
+	background: #f6f7f7;
+}
+
+.editor42-wpview-label {
+	display: block;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: #787c82;
+	margin-bottom: 4px;
+}
+
+.editor42-wpview-raw {
+	display: block;
+	font-family: monospace;
+	font-size: 12px;
+	word-break: break-all;
+	color: #50575e;
+}
+
+.editor42-wpview img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* The two markers read as a rule across the text, like the classic editor drew them. */
+.editor42-wpview-more,
+.editor42-wpview-nextpage {
+	padding: 0;
+	margin: 12px 0;
+	border: 0;
+	border-top: 1px dashed #8c8f94;
+	background: transparent;
+	text-align: center;
+}
+
+.editor42-wpview-more .editor42-wpview-label,
+.editor42-wpview-nextpage .editor42-wpview-label {
+	display: inline-block;
+	position: relative;
+	top: -0.8em;
+	padding: 0 8px;
+	margin: 0;
+	background: #fff;
+}

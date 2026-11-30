@@ -1,0 +1,371 @@
+# Editor42 plugin.
+# This file is distributed under the MIT license.
+msgid ""
+msgstr ""
+"Project-Id-Version: Editor42 0.1.0\n"
+"Report-Msgid-Bugs-To: https://editor42.com/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: editor42\n"
+
+#: includes/settings.php:371
+msgid "%1$s: line %2$s, position %3$s"
+msgstr ""
+
+#: includes/settings.php:373
+msgid "%s: among the available buttons"
+msgstr ""
+
+#: includes/editor.php:212
+msgid "Accordion"
+msgstr ""
+
+#: includes/editor.php:190 includes/editor.php:730
+msgid "Add Media"
+msgstr ""
+
+#: includes/settings.php:364
+msgid "Add line"
+msgstr ""
+
+#: includes/editor.php:174
+msgid "Align center"
+msgstr ""
+
+#: includes/editor.php:173
+msgid "Align left"
+msgstr ""
+
+#: includes/editor.php:175
+msgid "Align right"
+msgstr ""
+
+#: includes/editor.php:216
+msgid "Anchor"
+msgstr ""
+
+#: includes/editor.php:716
+msgid "Audio"
+msgstr ""
+
+#: includes/settings.php:358
+msgid "Available buttons"
+msgstr ""
+
+#: includes/editor.php:230
+msgid "Background color"
+msgstr ""
+
+#: includes/editor.php:186
+msgid "Blockquote"
+msgstr ""
+
+#: includes/editor.php:169
+msgid "Bold"
+msgstr ""
+
+#: includes/editor.php:177
+msgid "Bulleted list"
+msgstr ""
+
+#: includes/settings.php:277
+msgid "Classic editor areas"
+msgstr ""
+
+#: includes/editor.php:231
+msgid "Clear formatting"
+msgstr ""
+
+#: assets/js/block.js:496
+msgid "Convert to blocks"
+msgstr ""
+
+#: includes/editor.php:224
+msgid "Date/time"
+msgstr ""
+
+#: includes/settings.php:258 includes/settings.php:261
+msgid "Default editor"
+msgstr ""
+
+#: includes/settings.php:363
+msgid "Drop buttons here"
+msgstr ""
+
+#: includes/editor.php:733
+msgid "Edit image"
+msgstr ""
+
+#: includes/settings.php:303
+msgid "Edit, View, Insert, Format, Tools, Table and Help. Every bundled tool is reachable from the menus, so the editor loads all of its plugins while the menubar is on."
+msgstr ""
+
+#: includes/block.php:78 includes/settings.php:230 includes/settings.php:231 includes/settings.php:251 assets/js/block.js:575
+msgid "Editor42"
+msgstr ""
+
+#: includes/settings.php:264
+msgid "Editor42 as the main editor"
+msgstr ""
+
+#: assets/js/block.js:507
+msgid "Editor42 could not load its editor. The block is edited as HTML."
+msgstr ""
+
+#: includes/editor.php:723
+msgid "Editor42 could not load its editor. The text editor is shown instead."
+msgstr ""
+
+#: includes/editor.php:717
+msgid "Embed"
+msgstr ""
+
+#: includes/editor.php:204
+msgid "Emojis"
+msgstr ""
+
+#: includes/editor.php:233
+msgid "Find and replace"
+msgstr ""
+
+#: assets/js/block.js:576
+msgid "Free-form rich text edited with Editor42."
+msgstr ""
+
+#: includes/settings.php:367
+msgid "Full-featured"
+msgstr ""
+
+#: includes/editor.php:249
+msgid "Fullscreen"
+msgstr ""
+
+#: includes/editor.php:713
+msgid "Gallery"
+msgstr ""
+
+#: includes/editor.php:187
+msgid "Horizontal rule"
+msgstr ""
+
+#: includes/editor.php:192
+msgid "Image"
+msgstr ""
+
+#: includes/editor.php:185
+msgid "Indent"
+msgstr ""
+
+#: includes/editor.php:729
+msgid "Inline code"
+msgstr ""
+
+#: includes/editor.php:732
+msgid "Insert Page Break tag"
+msgstr ""
+
+#: includes/editor.php:731
+msgid "Insert Read More tag"
+msgstr ""
+
+#: includes/editor.php:188 includes/editor.php:726
+msgid "Insert/edit link"
+msgstr ""
+
+#: includes/editor.php:170
+msgid "Italic"
+msgstr ""
+
+#: includes/settings.php:368
+msgid "Keyboard: on a toolbar button, the left and right arrows reorder it, up and down move it between lines and the available buttons, Delete takes it off, and the | key adds a separator after it. On a line handle, up and down move the line."
+msgstr ""
+
+#: includes/settings.php:377
+msgid "Line %s added"
+msgstr ""
+
+#: includes/settings.php:379
+msgid "Line %s removed"
+msgstr ""
+
+#: includes/settings.php:375
+msgid "Line moved to position %s"
+msgstr ""
+
+#: includes/settings.php:365
+msgid "Load preset:"
+msgstr ""
+
+#: includes/editor.php:196
+msgid "Media embed"
+msgstr ""
+
+#: includes/settings.php:297
+msgid "Menubar"
+msgstr ""
+
+#: includes/settings.php:362
+msgid "Move this line: drag it, or press the up and down arrow keys"
+msgstr ""
+
+#: includes/editor.php:220
+msgid "Nonbreaking space"
+msgstr ""
+
+#: includes/editor.php:181
+msgid "Numbered list"
+msgstr ""
+
+#: includes/settings.php:269
+msgid "Only a Gutenberg block"
+msgstr ""
+
+#: includes/editor.php:184
+msgid "Outdent"
+msgstr ""
+
+#: includes/editor.php:228 includes/editor.php:712
+msgid "Page break"
+msgstr ""
+
+#: includes/editor.php:166
+msgid "Paragraph"
+msgstr ""
+
+#: includes/editor.php:714
+msgid "Playlist"
+msgstr ""
+
+#: includes/settings.php:288
+msgid "Product descriptions, custom post types without block support, text widgets and other plugin fields that render a classic editor."
+msgstr ""
+
+#: includes/editor.php:711
+msgid "Read more"
+msgstr ""
+
+#: includes/editor.php:227
+msgid "Read more tag"
+msgstr ""
+
+#: includes/editor.php:164
+msgid "Redo"
+msgstr ""
+
+#: includes/editor.php:734
+msgid "Remove image"
+msgstr ""
+
+#: includes/editor.php:189 includes/editor.php:727
+msgid "Remove link"
+msgstr ""
+
+#: includes/settings.php:361
+msgid "Remove this line"
+msgstr ""
+
+#: includes/settings.php:360
+msgid "Separator"
+msgstr ""
+
+#: includes/settings.php:381
+msgid "Separator added after %s"
+msgstr ""
+
+#: includes/editor.php:237
+msgid "Show blocks"
+msgstr ""
+
+#: includes/editor.php:241
+msgid "Show invisible characters"
+msgstr ""
+
+#: includes/settings.php:301
+msgid "Show the menubar above the toolbar"
+msgstr ""
+
+#: includes/settings.php:366
+msgid "Simple"
+msgstr ""
+
+#: includes/editor.php:245
+msgid "Source code"
+msgstr ""
+
+#: includes/editor.php:208
+msgid "Special character"
+msgstr ""
+
+#: includes/settings.php:271
+msgid "Start by testing the Gutenberg block and switch fully to Editor42 when you are ready."
+msgstr ""
+
+#: includes/editor.php:172 includes/editor.php:728
+msgid "Strikethrough"
+msgstr ""
+
+#: includes/editor.php:200
+msgid "Table"
+msgstr ""
+
+#: includes/editor.php:722
+msgid "Text"
+msgstr ""
+
+#: includes/editor.php:229
+msgid "Text color"
+msgstr ""
+
+#: includes/settings.php:290
+msgid "Text widgets and other plugin fields that render a classic editor."
+msgstr ""
+
+#: includes/editor.php:724
+msgid "The picture could not be uploaded."
+msgstr ""
+
+#: includes/editor.php:171
+msgid "Underline"
+msgstr ""
+
+#: includes/editor.php:163
+msgid "Undo"
+msgstr ""
+
+#: includes/settings.php:281
+msgid "Use Editor42 outside posts and pages"
+msgstr ""
+
+#: includes/editor.php:715
+msgid "Video"
+msgstr ""
+
+#: includes/editor.php:721
+msgid "Visual"
+msgstr ""
+
+#: includes/settings.php:359
+msgid "Your toolbar"
+msgstr ""
+
+#: assets/js/block.js:580
+msgid "classic"
+msgstr ""
+
+#: assets/js/block.js:581
+msgid "freeform"
+msgstr ""
+
+#: assets/js/block.js:583
+msgid "rich text"
+msgstr ""
+
+#: assets/js/block.js:582
+msgid "tinymce"
+msgstr ""
+
+#: assets/js/block.js:584
+msgid "wysiwyg"
+msgstr ""
+

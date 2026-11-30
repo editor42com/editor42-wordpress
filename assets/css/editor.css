@@ -1,0 +1,140 @@
+/* Editor42 on the classic screen. Core's own editor styles lay out the wrap
+   and the tools row; an editor the plugin runs (boot.js marks its wrap with
+   editor42-wrap) gets the look Editor42 has everywhere else. */
+
+/* One frame, in both tabs and while the engine loads: the container core
+   prints, drawn with the engine skin's rounded frame. The engine's own
+   border would put a second one inside it. */
+.editor42-wrap .wp-editor-container {
+	border: 2px solid #eee;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.editor42-wrap .editor42-t-editor42 {
+	border: 0;
+	border-radius: 0;
+}
+
+/* The Visual and Text tabs stand on the straight part of that frame, and
+   the active one opens into it: white over the editor's toolbar, core's
+   grey over the Text tab's buttons. */
+.editor42-wrap .wp-editor-tabs {
+	margin-inline-end: 10px;
+}
+
+.editor42-wrap .wp-switch-editor {
+	top: 2px;
+	border-color: #eee;
+	border-bottom-width: 2px;
+	border-radius: 6px 6px 0 0;
+}
+
+.editor42-wrap.tmce-active .switch-tmce {
+	background: #fff;
+	border-bottom-color: #fff;
+}
+
+/* The row under the post editor (word count, save state, drag handle) loses
+   its box. With Visual on the status bar counts the words and has the grip,
+   so only the save state stays; the Text tab keeps all three. */
+#wp-content-wrap.editor42-wrap ~ #post-status-info {
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+#wp-content-wrap.editor42-wrap.tmce-active ~ #post-status-info #wp-word-count,
+#wp-content-wrap.editor42-wrap.tmce-active ~ #post-status-info #content-resize-handle {
+	display: none;
+}
+
+/* The engine mounts after the textarea, keep the frame stable while it loads. */
+.editor42-wrap.tmce-active .wp-editor-area {
+	visibility: hidden;
+}
+
+.editor42-wrap.html-active .wp-editor-area {
+	visibility: visible;
+}
+
+/* One Add Media at a time: the toolbar has it in Visual mode, so the button
+   above the editor waits for the Text tab (boot.js sets the wrap class). */
+.wp-editor-wrap.editor42-toolbar-media.tmce-active .wp-media-buttons .insert-media.add_media {
+	display: none;
+}
+
+/* Fullscreen covers the whole admin screen, admin bar and menu included, as
+   the classic editor's did; the WordPress link and media dialogs still sit
+   above it. The extra element in each selector outranks the engine skin. */
+body .editor42-t.editor42-t-editor42.editor42-t-fullscreen {
+	z-index: 100010;
+}
+
+/* The editing area fills the window there; its own height (editor_height,
+   the grip) is for the editor on the page. */
+body .editor42-t.editor42-t-editor42.editor42-t-fullscreen .editor42-t-edit-area {
+	height: auto !important;
+}
+
+html .editor42-t-fullscreen .editor42-t.editor42-t-editor42-aux,
+html .editor42-t-fullscreen ~ .editor42-t.editor42-t-editor42-aux {
+	z-index: 100011;
+}
+
+/* The Editor42 block: fullscreen covers the browser window and an open dialog
+   blocks the page (block.js sets the two body classes). The block editor's
+   content region is isolated, so the isolation is lifted meanwhile and its
+   floating block toolbar hides; a canvas iframe is stretched or raised, since
+   the engine reaches no further than its own frame. */
+body.editor42-block-fullscreen .interface-interface-skeleton__content,
+body.editor42-block-modal .interface-interface-skeleton__content {
+	isolation: auto;
+}
+
+body.editor42-block-fullscreen .block-editor-block-contextual-toolbar,
+body.editor42-block-modal .block-editor-block-contextual-toolbar {
+	display: none;
+}
+
+/* The block editor's skeleton is fixed, a stacking layer of its own: fullscreen
+   raises the skeleton over the admin bar and the frame fills the window inside it. */
+body.editor42-block-fullscreen .interface-interface-skeleton {
+	z-index: 100010;
+}
+
+body.editor42-block-fullscreen iframe[name="editor-canvas"] {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw !important;
+	height: 100vh !important;
+	z-index: 100010;
+}
+
+/* The backdrop of a dialog lives inside that skeleton layer too, under the
+   frame and over the top bar, the sidebars and the footer. */
+body.editor42-block-modal .interface-interface-skeleton::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 100009;
+	background: rgba(255, 255, 255, .75);
+}
+
+body.editor42-block-modal iframe[name="editor-canvas"] {
+	position: relative;
+	z-index: 100010;
+}
+
+body.editor42-block-modal #wpadminbar {
+	pointer-events: none;
+}
+
+/* In the page the dialog lives in the engine's popup layer: over the backdrop. */
+body.editor42-block-modal .editor42-t.editor42-t-editor42-aux {
+	z-index: 100011;
+}

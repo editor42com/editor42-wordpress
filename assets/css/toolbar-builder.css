@@ -1,0 +1,289 @@
+/* The Editor42 toolbar builder, the toolbar configurator shared by the Editor42 modules for
+   WordPress, Drupal and Joomla. One source, copied into each module as it is. */
+
+/*
+ * The Editor42 toolbar builder (toolbar-builder.js). The toolbar itself is
+ * drawn with the engine's skin, which the page loads; this sheet adds what a
+ * builder needs on top: the line of available buttons, the drop preview, the
+ * line controls, the separator and the preset links. Sides are logical
+ * (inline start and end), so a right-to-left admin mirrors everything.
+ *
+ * Load it after the skin: a few rules below tie with the skin's on specificity
+ * and win by order.
+ */
+
+.editor42-toolbar-builder h3 {
+	margin: 16px 0 6px;
+}
+
+.editor42-toolbar-builder .editor42-palette-line {
+	margin: 0 0 6px;
+}
+
+.editor42-toolbar-builder .editor42-palette-scope {
+	min-width: 0;
+}
+
+.editor42-toolbar-builder .editor42-t .editor42-palette-bar {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	min-height: 39px;
+	padding: 0 1px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #f6f7f7;
+}
+
+.editor42-toolbar-builder .editor42-replica-wrap {
+	max-width: 100%;
+}
+
+.editor42-toolbar-builder .editor42-replica .editor42-row {
+	position: relative;
+	min-height: 39px;
+	padding-inline-end: 58px;
+	flex-wrap: wrap;
+}
+
+/* The hint of an empty line sits in the box a button has (6px above, 5px below, 28px
+   tall), one pixel down inside it: the glyphs of a line of text ride a little above
+   the middle of their box, and this puts them on the icons' middle. */
+.editor42-toolbar-builder .editor42-drop-hint {
+	margin: 6px 0 5px;
+	padding: 1px 12px 0;
+	font-size: 12px;
+	line-height: 27px;
+	color: #8c8f94;
+}
+
+.editor42-toolbar-builder .editor42-row-preview .editor42-drop-hint {
+	display: none;
+}
+
+/* The available buttons light up when a button can be dropped back onto
+   them; on the toolbar the ghost shows the spot instead. */
+.editor42-toolbar-builder .editor42-t .editor42-palette-bar.editor42-drop-target {
+	box-shadow: inset 0 0 0 2px #2271b1;
+}
+
+.editor42-toolbar-builder .editor42-t .editor42-chip {
+	cursor: grab;
+}
+
+/* The dragged button leaves its place; the ghost stands where it will land. */
+.editor42-toolbar-builder .editor42-t .editor42-chip.editor42-dragging {
+	display: none;
+}
+
+/* The ghost at the landing spot looks like a focused button: the same tint and outline. */
+.editor42-toolbar-builder .editor42-t .editor42-drop-ghost {
+	pointer-events: none;
+	background: #cce2fa;
+	border-radius: 3px;
+	outline: 2px solid #2271b1;
+	outline-offset: -2px;
+}
+
+.editor42-toolbar-builder .editor42-t .editor42-chip:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: -2px;
+}
+
+/* The separator stands in the gap the engine leaves between two groups (their
+   12px and 11px of padding); the groups on either side drop that padding, so
+   the line sits at the same distance from both neighbours as the engine's
+   group boundary does. */
+.editor42-toolbar-builder .editor42-t .editor42-chip-separator {
+	width: 24px;
+	min-width: 24px;
+	color: #8c8f94;
+}
+
+.editor42-toolbar-builder .editor42-t .editor42-t-toolbar__group.editor42-sep-end {
+	padding-inline-end: 0;
+}
+
+.editor42-toolbar-builder .editor42-t .editor42-t-toolbar__group.editor42-sep-start {
+	padding-inline-start: 0;
+}
+
+.editor42-toolbar-builder .editor42-row-tools {
+	position: absolute;
+	top: 0;
+	inset-inline-end: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 0 6px;
+}
+
+/* The line controls: one family of small icon buttons. */
+.editor42-toolbar-builder .editor42-row-grip,
+.editor42-toolbar-builder .editor42-row-remove,
+.editor42-toolbar-builder .editor42-row-add {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	color: #50575e;
+	font: inherit;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.editor42-toolbar-builder .editor42-row-grip svg,
+.editor42-toolbar-builder .editor42-row-remove svg,
+.editor42-toolbar-builder .editor42-row-add svg {
+	display: block;
+	width: 14px;
+	height: 14px;
+}
+
+.editor42-toolbar-builder .editor42-row-grip {
+	width: 16px;
+	border: 0;
+	background: none;
+	cursor: grab;
+}
+
+/* The handle lights its whole line up while the pointer or a keyboard focus is on
+   it, the way the available buttons light up under a drag: that is the line it
+   moves. The line being dragged keeps the same frame all the way. */
+.editor42-toolbar-builder .editor42-replica .editor42-row.editor42-row-hot,
+.editor42-toolbar-builder .editor42-replica .editor42-row.editor42-row-dragging {
+	box-shadow: inset 0 0 0 2px #2271b1;
+}
+
+.editor42-toolbar-builder .editor42-row-grip:active {
+	cursor: grabbing;
+}
+
+.editor42-toolbar-builder .editor42-row-remove:hover:not(:disabled) {
+	border-color: #d63638;
+	color: #d63638;
+}
+
+.editor42-toolbar-builder .editor42-row-grip:hover:not(:disabled) {
+	color: #2271b1;
+}
+
+.editor42-toolbar-builder .editor42-row-add:hover:not(:disabled) {
+	border-color: #2271b1;
+	color: #2271b1;
+}
+
+/* A keyboard focus ring; a click on a handle shows none. */
+.editor42-toolbar-builder .editor42-row-grip:focus-visible,
+.editor42-toolbar-builder .editor42-row-remove:focus-visible,
+.editor42-toolbar-builder .editor42-row-add:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: -2px;
+}
+
+.editor42-toolbar-builder .editor42-row-grip:disabled,
+.editor42-toolbar-builder .editor42-row-remove:disabled,
+.editor42-toolbar-builder .editor42-row-add:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+/* "Add line" is an icon and its name, so it needs no tooltip. */
+.editor42-toolbar-builder .editor42-row-add {
+	width: auto;
+	gap: 5px;
+	padding-inline-start: 6px;
+	padding-inline-end: 9px;
+	white-space: nowrap;
+}
+
+/* Under the lines: "Add line" at the start, "Load preset:" with its links at the end. */
+.editor42-toolbar-builder .editor42-row-controls {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 6px 0 0;
+}
+
+.editor42-toolbar-builder .editor42-presets {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-inline-start: auto;
+	font-size: 13px;
+	color: #646970;
+}
+
+.editor42-toolbar-builder .editor42-preset-link {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #2271b1;
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.editor42-toolbar-builder .editor42-preset-link:hover,
+.editor42-toolbar-builder .editor42-preset-link:focus {
+	color: #135e96;
+}
+
+/* Read by screen readers only: the keyboard help and the announcements. */
+.editor42-toolbar-builder .editor42-tb-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	border: 0;
+	white-space: nowrap;
+}
+
+/* The button dragged along, drawn under the pointer while it is away from the
+   toolbar, and the blank image the browser gets instead of its own copy. */
+.editor42-t.editor42-drag-follower {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 100000;
+	pointer-events: none;
+	opacity: 0.9;
+}
+
+.editor42-t.editor42-drag-follower .editor42-chip {
+	background: #fff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.editor42-toolbar-builder .editor42-drag-blank {
+	position: fixed;
+	top: -10px;
+	left: -10px;
+	width: 1px;
+	height: 1px;
+	opacity: 0.01;
+}
+
+/* The hidden engine instance the icons are read from. */
+.editor42-probe-host {
+	position: absolute;
+	inset-inline-start: -10000px;
+	top: 0;
+	width: 600px;
+	height: 200px;
+	overflow: hidden;
+}
