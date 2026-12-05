@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.0
 Requires CP: 2.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -118,10 +118,20 @@ On GitHub: [the editor](https://github.com/editor42com/editor42) and [this plugi
 
 == Changelog ==
 
+### 1.0.1
+* Security: the bundled editor is now [Editor42 42.0.1](https://editor42.com/docs/changelog). It extends the fix for stored XSS in the media plugin to the element a media placeholder names, hardens the HTML parser, the sanitizing of SVG and the way the editor finds its own files, and updates DOMPurify to 3.5.1 and PrismJS to 1.30.0.
+* Settings > Editor42: the buttons you can add look as they do on the toolbar, and a toolbar line too long for the settings screen wraps as one line, with no rule across it.
+* Settings > Editor42: a button with a menu (the lists, the colors, the table) shows its arrow there as on the toolbar, so a line is as long as it will be in the editor.
+* A gallery in the editor shows its pictures in the gallery's columns, as on your site.
+* The word count in the editor's status bar counts your text only, no longer the code inside gallery, audio, video and playlist previews.
+
 ### 1.0.0
 * First release, for WordPress 6.2 and later and ClassicPress 2.x: the Editor42 block, Editor42 as the main editor on the classic screen, the media library with captions, live previews, two toolbars and a toolbar builder, Editor42 in other plugins' editor fields and right-to-left languages.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Security update: Editor42 42.0.1 extends the fix for CVE-2026-47761 (stored XSS in the media plugin), hardens the HTML parser and SVG sanitizing, and updates DOMPurify and PrismJS. Also a clearer toolbar builder on Settings > Editor42.
 
 = 1.0.0 =
 First release.
