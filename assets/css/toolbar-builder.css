@@ -1,6 +1,3 @@
-/* The Editor42 toolbar builder, the toolbar configurator shared by the Editor42 modules for
-   WordPress, Drupal and Joomla. One source, copied into each module as it is. */
-
 /*
  * The Editor42 toolbar builder (toolbar-builder.js). The toolbar itself is
  * drawn with the engine's skin, which the page loads; this sheet adds what a
@@ -33,18 +30,32 @@
 	padding: 0 1px;
 	border: 1px solid #dcdcde;
 	border-radius: 8px;
-	background: #f6f7f7;
+	background: #fff;
 }
 
 .editor42-toolbar-builder .editor42-replica-wrap {
 	max-width: 100%;
 }
 
+/* A line longer than the builder wraps, and stays one line to the eye: the
+   skin's rule every 39px gives way to one between lines, and each row of it
+   starts where the first does (the row's padding, not the first group's). */
 .editor42-toolbar-builder .editor42-replica .editor42-row {
 	position: relative;
 	min-height: 39px;
+	padding-inline-start: 12px;
 	padding-inline-end: 58px;
 	flex-wrap: wrap;
+	background-image: none;
+}
+
+.editor42-toolbar-builder .editor42-replica .editor42-row + .editor42-row {
+	border-top: 1px solid #e3e3e3;
+}
+
+.editor42-toolbar-builder .editor42-replica .editor42-row > .editor42-t-toolbar__group:first-child,
+.editor42-toolbar-builder .editor42-replica .editor42-row > .editor42-drop-hint {
+	padding-inline-start: 0;
 }
 
 /* The hint of an empty line sits in the box a button has (6px above, 5px below, 28px
@@ -70,6 +81,20 @@
 
 .editor42-toolbar-builder .editor42-t .editor42-chip {
 	cursor: grab;
+}
+
+/* The skin gives a dropdown's name the default cursor; on a chip it is the chip's. */
+.editor42-toolbar-builder .editor42-t .editor42-chip * {
+	cursor: inherit;
+}
+
+/* A split button chip is a button element drawn with the skin's split button
+   classes, which reset no button defaults. */
+.editor42-toolbar-builder .editor42-t .editor42-chip.editor42-t-split-button {
+	padding: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
 }
 
 /* The dragged button leaves its place; the ghost stands where it will land. */
@@ -153,6 +178,11 @@
 	width: 16px;
 	border: 0;
 	background: none;
+}
+
+/* Three classes: Bootstrap 5's reboot (Joomla's Atum) gives [type="button"]:not(:disabled)
+   a pointer at the weight of two. */
+.editor42-toolbar-builder .editor42-row-grip:not(:disabled) {
 	cursor: grab;
 }
 
@@ -164,7 +194,7 @@
 	box-shadow: inset 0 0 0 2px #2271b1;
 }
 
-.editor42-toolbar-builder .editor42-row-grip:active {
+.editor42-toolbar-builder .editor42-row-grip:not(:disabled):active {
 	cursor: grabbing;
 }
 
@@ -197,7 +227,7 @@
 	cursor: default;
 }
 
-/* "Add line" is an icon and its name, so it needs no tooltip. */
+/* "Add line" shows its name next to its icon. */
 .editor42-toolbar-builder .editor42-row-add {
 	width: auto;
 	gap: 5px;

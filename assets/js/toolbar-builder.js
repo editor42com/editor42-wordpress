@@ -1,40 +1,15 @@
-/* The Editor42 toolbar builder, the toolbar configurator shared by the Editor42 modules for
-   WordPress, Drupal and Joomla. One source, copied into each module as it is. */
-
 /**
- * The Editor42 toolbar builder: a drag and drop configurator for an Editor42
- * toolbar, drawn with the engine's own skin and icons so it looks exactly like
- * the editor will. Buttons move by drag and drop or by keyboard (the arrows,
- * Delete, the | key for a separator), lines by the handle at their end, and
- * every move is announced to screen readers.
+ * Editor42 toolbar builder: arrange an Editor42 toolbar by drag and drop or by
+ * keyboard (the arrows, Delete, the | key for a separator; a line moves by the
+ * handle at its end), drawn with the engine's own skin and icons. Every move is
+ * announced to screen readers.
  *
- * Nothing here knows the CMS. The host page passes what differs:
- *
- *   Editor42ToolbarBuilder.create( {
- *     root:      the element to render into (its content is replaced)
- *     buttons:   the manifest, name => { label, plugin, kind }; its order is
- *                the order of the available buttons
- *     presets:   { simple: rows, full: rows }, rows = arrays of button names,
- *                '|' for a separator; a `medium` preset is offered too when
- *                given (links in the order simple, medium, full, then others)
- *     layout:    the rows to start from
- *     preset:    a preset key, or 'custom', what the layout follows
- *     maxLines:  how many lines a toolbar may have (4)
- *     strings:   translations of the texts in DEFAULT_STRINGS (any subset)
- *     boot:      function ( textarea ) returning a promise of a booted engine
- *                instance on that textarea (toolbar, menubar and statusbar
- *                off, every plugin loaded): the icons are read from it, then
- *                it is removed. Without it the buttons show their labels.
- *     onChange:  function ( rows, preset ) after every change, preset being
- *                'custom' once a layout was edited, or the key just loaded
- *     onPreset:  function ( key ) right after a preset was loaded
- *   } )
- *
- * returns { getRows, getPreset, loadPreset( key ), destroy }.
- *
- * Markup and classes are the same on every CMS; the stylesheet next to this
- * file is scoped to the root's editor42-toolbar-builder class. The root gets
- * editor42-config-ready once the icons are in.
+ * Editor42ToolbarBuilder.create( { root, buttons, presets, layout, preset,
+ * maxLines, strings, boot, onChange, onPreset } ) renders into root and returns
+ * { getRows, getPreset, loadPreset( key ), destroy }. buttons maps a name to
+ * { label, kind }; presets and layout are rows of names, '|' for a separator;
+ * boot( textarea ) resolves to an engine instance the icons are read from. The
+ * root gets editor42-config-ready once they are in.
  */
 ( function () {
 	'use strict';
@@ -52,7 +27,7 @@
 		presetMedium: 'Medium',
 		presetFull: 'Full-featured',
 		keyboardHelp: 'Keyboard: on a toolbar button, the left and right arrows reorder it, up and down move it between lines and the available buttons, Delete takes it off, and the | key adds a separator after it. On a line handle, up and down move the line.',
-		// What a screen reader hears after a move; %s and %1$s.. are filled in.
+		// Filled in by announce().
 		movedToLine: '%1$s: line %2$s, position %3$s',
 		movedToPalette: '%s: among the available buttons',
 		lineMoved: 'Line moved to position %s',
@@ -120,14 +95,21 @@
 		}
 
 		function manifest( name ) {
-			return buttons[ name ] || { label: name, plugin: '', kind: 'button' };
+			return buttons[ name ] || { label: name, kind: 'button' };
+		}
+
+		// The engine keeps button names in lower case; a manifest may write them
+		// with capitals.
+		function iconOf( name ) {
+			return icons[ name ] || icons[ name.toLowerCase() ];
 		}
 
 		function labelOf( name ) {
+			var icon = iconOf( name );
 			if ( isSep( name ) ) {
 				return strings.separator;
 			}
-			return ( icons[ name ] && icons[ name ].tooltip ) || manifest( name ).label || name;
+			return ( icon && icon.tooltip ) || manifest( name ).label || name;
 		}
 
 		function used() {
@@ -164,7 +146,7 @@
 		function decorate( b ) {
 			var name = b.getAttribute( 'data-button' );
 			var def = manifest( name );
-			var icon = icons[ name ];
+			var icon = iconOf( name );
 			var span;
 
 			b.className = 'editor42-t-tbtn editor42-chip';
@@ -175,6 +157,18 @@
 			if ( isSep( name ) ) {
 				b.className += ' editor42-chip-separator';
 				b.innerHTML = ICONS.separator;
+			} else if ( icon && icon.svg && 'splitbutton' === icon.type ) {
+				// The engine's kind of button decides the shape, so a line is as long here
+				// as in the editor: a split button is its icon and its menu's arrow,
+				b.className = 'editor42-t-split-button editor42-chip';
+				b.innerHTML = '<span class="editor42-t-tbtn"><span class="editor42-t-icon editor42-t-tbtn__icon-wrap">' + icon.svg + '</span></span>' +
+					'<span class="editor42-t-tbtn editor42-t-split-button__chevron">' + ( chevron || '' ) + '</span>';
+			} else if ( icon && 'menubutton' === icon.type && ( icon.svg || icon.text ) ) {
+				// a menu button its icon, its name when it shows one, and the arrow.
+				b.className += ' editor42-t-tbtn--select';
+				b.innerHTML = ( icon.svg ? '<span class="editor42-t-icon editor42-t-tbtn__icon-wrap">' + icon.svg + '</span>' : '' ) +
+					( icon.text ? '<span class="editor42-t-tbtn__select-label">' + escapeHtml( icon.text ) + '</span>' : '' ) +
+					'<div class="editor42-t-tbtn__select-chevron">' + ( chevron || '' ) + '</div>';
 			} else if ( 'select' === def.kind ) {
 				b.className += ' editor42-t-tbtn--select editor42-t-tbtn--bespoke';
 				b.innerHTML = '<span class="editor42-t-tbtn__select-label">' + escapeHtml( def.label ) + '</span>' +
@@ -327,7 +321,7 @@
 				return undefined === value ? '' : String( value );
 			} );
 			liveTick = ! liveTick;
-			liveEl.textContent = text + ( liveTick ? '​' : '' );
+			liveEl.textContent = text + ( liveTick ? '\u200B' : '' );
 		}
 
 		function changed() {
@@ -470,7 +464,7 @@
 			if ( grip ) {
 				bar = grip.closest( '.editor42-row' );
 				dragged = { type: 'row', el: bar, row: parseInt( grip.getAttribute( 'data-row-grip' ), 10 ) };
-				unlightRows();
+				clearClass( 'editor42-row-hot' );
 				event.dataTransfer.setData( 'text/plain', 'row' );
 				event.dataTransfer.effectAllowed = 'move';
 				// The line itself moves under the pointer; no second copy of it.
@@ -501,19 +495,18 @@
 			// source is hidden before that. The first dragover hides it.
 		}
 
-		// Browsers fire dragend after drop, automation may not: the drop cleans up
-		// itself, and this one also handles a cancelled drag (Escape, or a release
-		// over nothing that takes the button).
+		// Browsers fire dragend after drop, a synthetic drag may not: the drop cleans
+		// up after itself, and this one also handles a cancelled drag (Escape, or a
+		// release over nothing that takes the button).
 		function onDragEnd() {
 			var d = dragged;
 
 			dragged = null;
 			clearGhost();
 			removeFollower();
-			unhighlight();
-			root.querySelectorAll( '.editor42-dragging, .editor42-row-dragging' ).forEach( function ( node ) {
-				node.classList.remove( 'editor42-dragging', 'editor42-row-dragging' );
-			} );
+			clearClass( 'editor42-drop-target' );
+			clearClass( 'editor42-dragging' );
+			clearClass( 'editor42-row-dragging' );
 			if ( ! d ) {
 				return;
 			}
@@ -527,15 +520,10 @@
 			}
 		}
 
-		function unlightRows() {
-			root.querySelectorAll( '.editor42-row-hot' ).forEach( function ( node ) {
-				node.classList.remove( 'editor42-row-hot' );
-			} );
-		}
-
-		function unhighlight() {
-			root.querySelectorAll( '.editor42-drop-target' ).forEach( function ( node ) {
-				node.classList.remove( 'editor42-drop-target' );
+		// Takes a state class off every node of the builder that has it.
+		function clearClass( name ) {
+			root.querySelectorAll( '.' + name ).forEach( function ( node ) {
+				node.classList.remove( name );
 			} );
 		}
 
@@ -574,7 +562,7 @@
 				return;
 			}
 
-			unhighlight();
+			clearClass( 'editor42-drop-target' );
 			if ( ! inReplica ) {
 				// Over nothing that takes the button: it shows back where it is.
 				clearGhost();
@@ -723,9 +711,7 @@
 			if ( box !== ghost ) {
 				box.removeChild( ghost );
 			}
-			root.querySelectorAll( '.editor42-row-preview' ).forEach( function ( node ) {
-				node.classList.remove( 'editor42-row-preview' );
-			} );
+			clearClass( 'editor42-row-preview' );
 		}
 
 		function clearGhost() {
@@ -780,8 +766,8 @@
 				return;
 			}
 			event.preventDefault();
-			// The spot shown is the spot taken. Automation may drop with no dragover
-			// first; then the pointer decides.
+			// The spot shown is the spot taken. A synthetic drop may come with no
+			// dragover first; then the pointer decides.
 			slot = preview || measure( event.clientX, event.clientY );
 			dragged = null;
 			onDragEnd();
@@ -903,7 +889,12 @@
 					all = ed.ui.registry.getAll();
 					Object.keys( all.buttons ).forEach( function ( name ) {
 						var b = all.buttons[ name ];
-						icons[ name ] = { svg: ( b.icon && all.icons[ b.icon ] ) || '', tooltip: b.tooltip || b.text || '' };
+						icons[ name ] = {
+							svg: ( b.icon && all.icons[ b.icon ] ) || '',
+							tooltip: b.tooltip || b.text || '',
+							type: b.type || '',
+							text: ( 'menubutton' === b.type && b.text ) || ''
+						};
 					} );
 					chevron = all.icons[ 'chevron-down' ] || '';
 				}
