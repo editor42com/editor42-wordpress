@@ -86,6 +86,35 @@ figure.wp-caption figcaption,
 	height: auto;
 }
 
+/* A gallery's pictures stand in its columns, as on the site. */
+.editor42-wpview-gallery .gallery {
+	display: flow-root;
+	margin: 0;
+}
+
+.editor42-wpview-gallery .gallery-item {
+	float: left;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 4px;
+	text-align: center;
+}
+
+.editor42-wpview-gallery .gallery-icon,
+.editor42-wpview-gallery .gallery-caption {
+	margin: 0;
+}
+
+.editor42-wpview-gallery .gallery-columns-1 .gallery-item { width: 100%; }
+.editor42-wpview-gallery .gallery-columns-2 .gallery-item { width: 50%; }
+.editor42-wpview-gallery .gallery-columns-3 .gallery-item { width: 33.333%; }
+.editor42-wpview-gallery .gallery-columns-4 .gallery-item { width: 25%; }
+.editor42-wpview-gallery .gallery-columns-5 .gallery-item { width: 20%; }
+.editor42-wpview-gallery .gallery-columns-6 .gallery-item { width: 16.666%; }
+.editor42-wpview-gallery .gallery-columns-7 .gallery-item { width: 14.285%; }
+.editor42-wpview-gallery .gallery-columns-8 .gallery-item { width: 12.5%; }
+.editor42-wpview-gallery .gallery-columns-9 .gallery-item { width: 11.111%; }
+
 /* The two markers read as a rule across the text, like the classic editor drew them. */
 .editor42-wpview-more,
 .editor42-wpview-nextpage {

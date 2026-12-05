@@ -203,6 +203,11 @@
 				var html = previewHtml( data );
 				if ( html ) {
 					el.innerHTML = html;
+					// Scripts never run in a preview, and the word count would read them as words. A gallery
+					// takes its columns from content.css, not from the style block older themes print with it.
+					el.querySelectorAll( 'gallery' === type ? 'script, style' : 'script' ).forEach( function ( node ) {
+						node.parentNode.removeChild( node );
+					} );
 				}
 			}
 		);
