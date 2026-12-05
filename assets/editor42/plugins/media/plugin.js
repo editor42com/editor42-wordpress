@@ -1,5 +1,5 @@
 /**
- * Editor42 version 42.0.0 (2026-08-29)
+ * Editor42 version 42.0.1 (2026-12-03)
  */
 
 (function () {
@@ -33,6 +33,13 @@
     const isArray = isType('array');
     const isNullable = a => a === null || a === undefined;
     const isNonNullable = a => !isNullable(a);
+
+    const constant = value => {
+      return () => {
+        return value;
+      };
+    };
+    const never = constant(false);
 
     class Optional {
       constructor(tag, value) {
@@ -133,6 +140,20 @@
         const x = xs[i];
         f(x, i);
       }
+    };
+    const findUntil = (xs, pred, until) => {
+      for (let i = 0, len = xs.length; i < len; i++) {
+        const x = xs[i];
+        if (pred(x, i)) {
+          return Optional.some(x);
+        } else if (until(x, i)) {
+          break;
+        }
+      }
+      return Optional.none();
+    };
+    const find = (xs, pred) => {
+      return findUntil(xs, pred, never);
     };
     const flatten = xs => {
       const r = [];
@@ -1089,9 +1110,21 @@
         validate
       }).parse(html, { context });
     };
+    const sanitizeElement = (editor, element) => {
+      const holder = new global$3('div', 1);
+      holder.append(element);
+      const html = global$2({
+        inner: true,
+        validate: false
+      }, editor.schema).serialize(holder);
+      const fragment = parseAndSanitize(editor, 'body', html);
+      return find(fragment.children(), child => child.type === 1 && child.name === element.name);
+    };
 
     const urlAttrs = global$6.makeMap('src,href,data,background,action,formaction,poster,xlink:href');
     const placeholderPrefix = 'data-editor42-p-';
+    const placeholderElementNames = 'iframe,video,audio,object,embed';
+    const placeholderElements = global$6.makeMap(placeholderElementNames);
     const setup$1 = editor => {
       editor.on('PreInit', () => {
         const {schema, serializer, parser} = editor;
@@ -1108,7 +1141,7 @@
             });
           }
         });
-        parser.addNodeFilter('iframe,video,audio,object,embed', placeHolderConverter(editor));
+        parser.addNodeFilter(placeholderElementNames, placeHolderConverter(editor));
         serializer.addAttributeFilter('data-editor42-object', (nodes, name) => {
           var _a;
           const getOption = editor.options.get;
@@ -1124,6 +1157,10 @@
               continue;
             }
             const realElmName = node.attr(name);
+            if (!has(placeholderElements, realElmName)) {
+              node.remove();
+              continue;
+            }
             const realElm = new global$3(realElmName, 1);
             if (realElmName !== 'audio') {
               const className = node.attr('class');
@@ -1161,7 +1198,7 @@
               const fragment = parseAndSanitize(editor, realElmName, unescape(innerHtml));
               each$1(fragment.children(), child => realElm.append(child));
             }
-            node.replace(realElm);
+            sanitizeElement(editor, realElm).fold(() => node.remove(), safeElm => node.replace(safeElm));
           }
         });
       });

@@ -1,5 +1,5 @@
 /**
- * Editor42 version 42.0.0 (2026-08-29)
+ * Editor42 version 42.0.1 (2026-12-03)
  */
 
 (function () {
@@ -293,7 +293,7 @@
       });
       registerOption('emoticons_images_url', {
         processor: 'string',
-        default: 'https://twemoji.maxcdn.com/v/13.0.1/72x72/'
+        default: 'https://cdnjs.cloudflare.com/ajax/libs/twemoji/15.1.0/72x72/'
       });
     };
     const getEmojiDatabase = option('emoticons_database');

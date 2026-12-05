@@ -86,10 +86,10 @@ as `editor.addButton()` will not run on it.
 ## Source
 
 The plugin's own PHP, JavaScript and CSS ship unminified. The engine in `assets/editor42/` is
-Editor42 42.0.0 as published in [editor42com/editor42-dist](https://github.com/editor42com/editor42-dist)
-(tag `42.0.0`): every `.min.js` and `.min.css` file sits next to the readable file it was built
+Editor42 42.0.1 as published in [editor42com/editor42-dist](https://github.com/editor42com/editor42-dist)
+(tag `42.0.1`): every `.min.js` and `.min.css` file sits next to the readable file it was built
 from, with its long data lines (the emoji list, Unicode tables, SVG icons) wrapped for reading. The source is the `editor42` branch of [editor42com/editor42](https://github.com/editor42com/editor42),
-at its 42.0.0 release commit; `yarn && yarn build` there writes the same files to `modules/editor42/js/editor42/`.
+at its 42.0.1 release commit; `yarn && yarn build` there writes the same files to `modules/editor42/js/editor42/`.
 Left out of the plugin: the dist README, `package.json`, `composer.json`, the typings, the
 `codesample` plugin, the emoji image set, and the skins' script copies of their CSS with their
 source maps (the editor loads the CSS files themselves). The Unicode tables of the word count and
